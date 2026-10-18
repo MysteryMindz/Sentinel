@@ -1,0 +1,4 @@
+{"sourceId":"SYNTHETIC-DEMO","timestamp":1000,"objects":[{"trackId":"demo-person","classId":"person","confidence":0.95,"bbox":{"x":0.65,"y":0.3,"width":0.1,"height":0.3}}]}
+{"sourceId":"SYNTHETIC-DEMO","timestamp":2000,"objects":[{"trackId":"demo-person","classId":"person","confidence":0.95,"bbox":{"x":0.65,"y":0.3,"width":0.1,"height":0.3}}]}
+{"sourceId":"SYNTHETIC-DEMO","timestamp":2800,"objects":[{"trackId":"demo-person","classId":"person","confidence":0.95,"bbox":{"x":0.65,"y":0.3,"width":0.1,"height":0.3}}]}
+{"sourceId":"SYNTHETIC-DEMO","timestamp":3000,"objects":[]}

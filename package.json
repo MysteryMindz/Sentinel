@@ -1,0 +1,16 @@
+{
+  "name": "sentinel-physical-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Restricted-zone video analytics incident workbench with metadata replay and PipeGen ingestion",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/run.mjs",
+    "check": "node --check server.mjs && node --check src/engine.mjs && node --check public/app.mjs && node --check scripts/build.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

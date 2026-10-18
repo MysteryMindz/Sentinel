@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "project": "Sentinel",
+  "generatedAt": "2026-10-18T15:01:24.011302+00:00",
+  "status": "incomplete",
+  "requiredFilesPresent": false,
+  "hardwareRunVerified": false,
+  "note": "File presence and hashes do not verify authentic PipeGen generation, model quality or live hardware. Reviewer must inspect original artifacts and witness runtime.",
+  "artifacts": [
+    {
+      "kind": "irScreenshot",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "kind": "speedReport",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "kind": "runtimeLog",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "kind": "tensorRTEngine",
+      "status": "missing",
+      "path": null
+    },
+    {
+      "kind": "pipegenRunScript",
+      "status": "missing",
+      "path": null
+    }
+  ]
+}

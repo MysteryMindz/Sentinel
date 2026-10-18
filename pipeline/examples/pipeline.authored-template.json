@@ -1,0 +1,13 @@
+{
+  "artifactKind": "AUTHORED_CONFIGURATION_TEMPLATE_NOT_PIPEGEN_EXPORT",
+  "project": "Sentinel",
+  "track": "A",
+  "requiredToolVersion": "PipeGen 0.5.1",
+  "stagesToCompleteInTool": ["Requirement", "Pipeline IR", "Model", "Compiler", "Run"],
+  "input": {"type": "video", "uri": "/home/USER/videos/consented-workshop.mp4", "alternatives": ["USB camera", "RTSP"]},
+  "model": {"family": "catalog-supported YOLO person detector", "exactModel": null, "onnxPath": null, "labelMapVerified": false, "precision": "FP16", "enginePath": null},
+  "output": {"format": "NDJSON", "path": "/home/USER/sentinel/frames.ndjson", "includeEmptyFrames": true, "coordinates": "normalized or explicitly dimensioned pixels"},
+  "application": {"confidence": 0.55, "dwellMs": 1800, "cooldownMs": 8000, "trackTimeoutMs": 3000},
+  "hardwareRunVerified": false,
+  "pipegenExportAvailable": false
+}

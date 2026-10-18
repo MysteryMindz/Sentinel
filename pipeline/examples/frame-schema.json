@@ -1,0 +1,10 @@
+{
+  "sourceId": "schema-example-only",
+  "timestamp": 1792324800000,
+  "objects": [{
+    "trackId": "42",
+    "classId": "person",
+    "confidence": 0.91,
+    "bbox": {"x": 0.64, "y": 0.25, "width": 0.10, "height": 0.52}
+  }]
+}
