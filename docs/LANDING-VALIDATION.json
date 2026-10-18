@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:57455",
+  "checks": [
+    "Landing to workspace",
+    "Rules deep link",
+    "Sequence pause and manual stages",
+    "Mobile menu and anchors",
+    "390/768/1440 no overflow",
+    "Reduced motion",
+    "No uncaught errors"
+  ],
+  "checkedAt": "2026-10-18T16:08:56.723Z"
+}

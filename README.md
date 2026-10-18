@@ -16,7 +16,7 @@ npm test
 npm start
 ```
 
-Open http://127.0.0.1:4173. The Node service stores incidents under the ignored `data/` directory. It serves a same-origin JSON API and Server-Sent Events for incoming metadata. The shared deterministic domain engine runs in the browser for synthetic replay. Replay data is labeled separately from ingested metadata; provenance indicates the transport path, not an independently attested GPU run.
+Open http://127.0.0.1:4173 for the animated landing page, then choose **Open workspace**. The dashboard is also available directly at http://127.0.0.1:4173/dashboard.html. The Node service stores incidents under the ignored `data/` directory. It serves a same-origin JSON API and Server-Sent Events for incoming metadata. The shared deterministic domain engine runs in the browser for synthetic replay. Replay data is labeled separately from ingested metadata; provenance indicates the transport path, not an independently attested GPU run.
 
 ## Demonstrate the application
 
@@ -68,3 +68,17 @@ This is authored example metadata, not a PipeGen or camera output. Keep replay p
 
 Project source authored for this submission is available under the MIT license in `LICENSE`. Third-party models, exports, datasets and videos retain their own licenses; none are bundled as if owned by this project.
 
+
+## Landing page and publishing
+
+The landing page uses the established green/lime palette, an animated zone-entry diagram with pause and manual stages, native FAQ disclosures, mobile navigation, and reduced-motion support. Workspace and feature links open the existing application at `/dashboard.html`; the domain engine and storage contracts are unchanged.
+
+The public demo is https://sentinel-edge-safety.vercel.app.
+
+To push this committed project to your own empty GitHub repository, replace the URL and run from any PowerShell directory:
+
+```powershell
+git -C "C:\Users\PRK\Documents\Codex\2026-10-18\time-is-ticking-guys-all-still-2\outputs\sentinel" push "https://github.com/YOUR_USERNAME/YOUR_REPO.git" HEAD:main
+```
+
+GitHub credentials with repository write access are required. This command preserves remote history and does not force-push. An existing repository with conflicting history will reject the push rather than overwrite it.
