@@ -39,3 +39,6 @@ Additional checks: four rule-comparison and five SHA-256 receipt tests pass. Iso
 
 
 
+
+UI copy refinement: repeated synthetic terminology was shortened to Demo data / Generated example. The evidence view still states that GPU inference was not executed, and exported records retain accurate provenance. Syntax checks, static build and25 Node tests passed for this copy-only update. The UI detector also reported pre-existing typography/contrast warnings outside this copy change; no accessibility certification is claimed.
+

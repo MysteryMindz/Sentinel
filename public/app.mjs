@@ -24,8 +24,8 @@ const titles = {
   settings:['Detection rules','Tune the decision rules to suit your restricted zone.'],
 };
 const stages = [
-  {name:'Capture',short:'Camera / video source',state:'Synthetic input',path:'M3 6h12v12H3zM15 10l6-3v10l-6-3',text:'A video source is intended for the PipeGen pipeline. This demonstration generates normalized frame metadata; no camera is connected.',badge:'Replay input'},
-  {name:'Detect',short:'Person object detection',state:'Model not executed',path:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M8 8h8v8H8z',text:'The planned detector produces person bounding boxes and confidence scores. Browser replay supplies synthetic detections. Detector accuracy and runtime throughput have not been measured here.',badge:'Not verified'},
+  {name:'Capture',short:'Camera / video source',state:'Demo metadata',path:'M3 6h12v12H3zM15 10l6-3v10l-6-3',text:'The example scenarios generate normalized detection metadata. Connect an exported PipeGen source to evaluate its detections with the same rules.',badge:'Demo data'},
+  {name:'Detect',short:'Person object detection',state:'Awaiting detector',path:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M8 8h8v8H8z',text:'The planned detector supplies person boxes and confidence scores. The current site evaluates generated or imported metadata; detector inference has not been executed here.',badge:'External runtime'},
   {name:'Track',short:'Persistent person IDs',state:'Supplied track IDs',path:'M12 3v4m0 10v4M3 12h4m10 0h4M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10',text:'Track IDs arrive with the frame metadata. A target runtime tracker is required to maintain identity across real video frames. The rule engine isolates tracks by source and expires stale dwell intervals.',badge:'Metadata driven'},
   {name:'Evaluate',short:'Polygon + dwell rule',state:'Rules running',path:'m4 5 14-2 3 14-12 4-7-8zM8 11l3 3 5-6',text:'The shared JavaScript rule engine checks person class, confidence, polygon membership at the bottom center of the bounding box, sustained dwell, and repeat alert cooldown.',badge:'Application verified'},
   {name:'Act',short:'Reviewable incident event',state:'Operator workflow',path:'M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h3',text:'Qualifying events enter the incident queue. Operators can acknowledge and resolve incidents, inspect provenance, and export a review bundle. No emergency dispatch or physical control is connected.',badge:'Operator review'},
@@ -33,7 +33,7 @@ const stages = [
 const icon = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const statusText = status => ({open:'Open',acknowledged:'Acknowledged',resolved:'Resolved'}[status] || 'Unknown');
 const timeText = value => Number.isFinite(Number(value)) ? new Date(Number(value)).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}) : '—';
-const provenanceText = value => value === 'pipegen' ? 'Imported · unverified' : 'Synthetic replay';
+const provenanceText = value => value === 'pipegen' ? 'Imported metadata' : 'Demo data';
 const badgeClass = status => status === 'open' ? 'danger' : status === 'resolved' ? 'success' : 'warning';
 const shortId = id => String(id || '').slice(-8).toUpperCase();
 
@@ -102,7 +102,7 @@ function renderDetail() {
   $('#incident-detail').innerHTML=`<div class="detail-head"><h2>Event #${esc(shortId(incident.id))}</h2><span class="badge ${badgeClass(incident.status)}">${statusText(incident.status)}</span></div><p>${esc(incident.reason)}</p><dl>${[['Track',incident.trackId],['Source',incident.sourceId],['Detected',new Date(incident.createdAt).toLocaleString('en-IN')],['Confidence',`${Math.round(incident.confidence*100)}%`],['Dwell',`${(incident.dwellMs/1000).toFixed(1)} seconds`],['Zone',incident.zoneId],['Provenance',provenanceText(incident.provenance)],['Rule threshold',`${Math.round((incident.rule?.confidence??snapshot.config.confidence)*100)}% / ${((incident.rule?.dwellMs??snapshot.config.dwellMs)/1000).toFixed(1)} s`]].map(([key,value])=>`<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl><div class="detail-actions"><button class="button secondary" data-action="acknowledge" data-id="${esc(incident.id)}" ${incident.status!=='open'?'disabled':''}>Acknowledge event</button><button class="button primary" data-action="resolve" data-id="${esc(incident.id)}" ${incident.status==='resolved'?'disabled':''}>Mark resolved</button></div>`;
 }
 function renderProvenance() {
-  $('#provenance-details').innerHTML=[['Input mode',sourceMode==='external'?'External API metadata · unverified':sourceMode==='import'?'Imported detections · unverified':'Synthetic replay'],['Source file',sourceFile||(sourceMode==='external'?'Ingestion API':'Generated in this browser')],['Execution',apiAvailable?'Local Node.js API + shared rules engine':'Browser rules engine'],['Detections evaluated',snapshot.framesProcessed||0],['Incident records',snapshot.incidents.length],['Detector / GPU','Not verified · not measured'],['Evidence manifest',evidence?`${evidence.name} · supplied, unverified`:'None supplied']].map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('');
+  $('#provenance-details').innerHTML=[['Input mode',sourceMode==='external'?'External API metadata':sourceMode==='import'?'Imported detections':'Generated demo data'],['Source file',sourceFile||(sourceMode==='external'?'Ingestion API':'Generated in this browser')],['Execution',apiAvailable?'Local Node.js API + shared rules engine':'Browser rules engine'],['Detections evaluated',snapshot.framesProcessed||0],['Incident records',snapshot.incidents.length],['Detector / GPU','Not executed on this site'],['Evidence manifest',evidence?`${evidence.name} · supplied, not independently verified`:'None supplied']].map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('');
 }
 function render() {
   const external=sourceMode==='external';
@@ -111,9 +111,9 @@ function render() {
   $('#threshold-description').textContent=`${(snapshot.config.dwellMs/1000).toFixed(1)} s minimum dwell`;$('#occupancy-description').textContent=snapshot.occupancy?'Restricted area occupied':'No qualifying person inside';
   $('#nav-count').textContent=open;
   $('#connection-label').textContent=apiAvailable?'Local API connected':'Browser replay';
-  $('#mode-name').textContent=external?'External metadata':sourceMode==='import'?'Imported detections':'Synthetic replay';
-  $('#mode-description').textContent=external?'Metadata received through the ingestion API. Detector and hardware claims remain unverified.':sourceMode==='import'?'Supplied frame metadata evaluated locally. Source and model results are unverified.':'Interactive rule demonstration. No camera, model, GPU, or hardware is connected.';
-  $('#feed-provenance').textContent=external?'EXTERNAL METADATA · UNVERIFIED':sourceMode==='import'?'IMPORTED · UNVERIFIED':'SYNTHETIC REPLAY';
+  $('#mode-name').textContent=external?'External metadata':sourceMode==='import'?'Imported metadata':'Demo data';
+  $('#mode-description').textContent=external?'Frame metadata received through the ingestion API.':sourceMode==='import'?'Evaluate uploaded detection metadata with your configured rules.':'Explore zone rules with generated detection metadata.';
+  $('#feed-provenance').textContent=external?'API METADATA':sourceMode==='import'?'IMPORTED METADATA':'DEMO DATA';
   $('#feed-status').textContent=external?'Metadata received':running?'Replaying':sourceMode==='import'?'Imported':elapsed>=duration?'Complete':'Paused';
   $('#feed-status').className=`badge ${running?'success':'neutral'}`;
   $('#play span').textContent=running?'Pause replay':elapsed>=duration?'Replay again':elapsed?'Resume replay':'Start replay';
