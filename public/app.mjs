@@ -1,4 +1,6 @@
 import {SafetyEngine, normalizeFrame, DEFAULT_CONFIG} from '/src/engine.mjs';
+import {createReceipt,verifyReceipt} from '/src/receipts.mjs';
+import {mountLab} from '/lab.mjs';
 
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -12,6 +14,7 @@ let snapshot = engine.getSnapshot();
 let apiAvailable = false, running = false, pending = false, elapsed = 0, replayStart = Date.now(), timer;
 let currentView = 'overview', selectedId = null, sourceMode = ['replay','import'].includes(persisted.sourceMode)?persisted.sourceMode:'replay', sourceFile = persisted.sourceFile || null;
 let editing = false, draftPoints = [], evidence = persisted.evidence || null;
+let capturedFrames=[];
 const duration = 16000;
 const titles = {
   overview:['Hazard zone overview','Monitor restricted areas, review incidents, and inspect each decision.'],
@@ -131,6 +134,7 @@ function frameAt(time) {
   return {sourceId:'CAM-01',timestamp:replayStart+time,objects};
 }
 async function ingestFrames(frames,provenance='replay') {
+  capturedFrames.push(...frames);if(capturedFrames.length>10000)capturedFrames=capturedFrames.slice(-10000);
   if(apiAvailable){const result=await api('/api/frames',{frames,provenance});snapshot=result.snapshot||result;}
   else{for(const frame of frames)engine.ingest(frame,{provenance});snapshot=engine.getSnapshot();}
   persist();render();
@@ -147,6 +151,7 @@ async function startReplay(){
   sourceMode='replay';sourceFile=null;running=true;timer=setInterval(tick,160);render();
 }
 async function resetReplay(){
+  capturedFrames=[];
   pauseReplay();elapsed=0;replayStart=Date.now();selectedId=null;sourceMode='replay';sourceFile=null;
   try {if(apiAvailable)snapshot=await api('/api/reset',{});else{engine.reset();snapshot=engine.getSnapshot();}persist();render();}catch(error){toast(error.message);throw error;}
 }
@@ -159,6 +164,13 @@ function download(name,data,type='application/json') {
 }
 function evidenceBundle(){return {schema:'sentinel-evidence-v1',exportedAt:new Date().toISOString(),application:'Sentinel',input:{mode:sourceMode,sourceFile,verified:false},execution:apiAvailable?'Local Node.js API':'Browser JavaScript',limitations:['No physical camera, GPU, or model inference verified','Replay detections are synthetic','Imported evidence is supplied and not independently verified'],config:snapshot.config,framesEvaluated:snapshot.framesProcessed,incidents:snapshot.incidents,suppliedEvidence:evidence};}
 $('#export-top').onclick=$('#export-json').onclick=$('#download-evidence').onclick=()=>{download('sentinel-evidence.json',JSON.stringify(evidenceBundle(),null,2));toast('Evidence bundle downloaded.');};
+const receiptPanel=document.createElement('section');receiptPanel.className='panel resources';receiptPanel.innerHTML='<h2>Incident integrity receipt</h2><p>Export a SHA-256 digest of the incident records and their context. Verification detects content changes relative to that digest; it does not authenticate a camera capture, hardware run, or issuer.</p><button class="button secondary" id="create-receipt">Export integrity receipt</button><label class="upload-zone" for="receipt-file"><strong>Verify a receipt</strong><span>Choose a previously exported JSON receipt</span><input id="receipt-file" type="file" accept=".json,application/json"></label><p class="feedback" id="receipt-result" role="status"></p>';
+receiptPanel.insertAdjacentHTML('beforeend','<a href="/docs/LOCAL-BENCHMARK.md" target="_blank" rel="noopener">Measured local CPU rule-engine report <span>↗</span></a>');
+$('#view-evidence').append(receiptPanel);
+$('#create-receipt').onclick=async()=>{try{const receipt=await createReceipt(snapshot.incidents,{config:snapshot.config,input:evidenceBundle().input,application:'Sentinel'});download('sentinel-integrity-receipt.json',JSON.stringify(receipt,null,2));setFeedback('#receipt-result','Receipt exported. Keep its SHA-256 digest separately to detect later edits.');}catch(error){setFeedback('#receipt-result',error.message,true);}};
+$('#receipt-file').onchange=async event=>{try{const receipt=JSON.parse(await readFile(event.target.files[0]));const result=await verifyReceipt(receipt);setFeedback('#receipt-result',result.valid?'Digest matches: receipt payload is unchanged relative to its embedded digest. No capture or hardware authenticity is attested.':`Verification failed: ${result.reason||'payload or digest changed'}`,!result.valid);}catch(error){setFeedback('#receipt-result',error.message,true);}};
+const labContainer=document.createElement('section');labContainer.id='lab-container';$('#view-settings').append(labContainer);
+mountLab({container:labContainer,getFrames:()=>capturedFrames,getConfig:()=>snapshot.config,onApply:async preset=>{pauseReplay();await applyConfig(preset);syncRuleInputs();toast('Comparison preset applied.');}});
 $('#export-csv').onclick=()=>{
   const fields=['id','createdAt','sourceId','trackId','confidence','dwellMs','status','provenance','reason'];
   const csv=[fields,...snapshot.incidents.map(i=>fields.map(f=>i[f]??''))].map(row=>row.map(v=>{let cell=String(v);if(/^[\s]*[=+@-]/.test(cell))cell="'"+cell;return `"${cell.replace(/"/g,'""')}"`;}).join(',')).join('\r\n');

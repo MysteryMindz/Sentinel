@@ -1,0 +1,68 @@
+{
+  "schema": "sentinel-local-rule-benchmark-v1",
+  "measuredAt": "2026-10-18T15:22:50.073Z",
+  "kind": "measured CPU rule-engine benchmark",
+  "workload": {
+    "origin": "generated metadata fixture",
+    "frames": 2000,
+    "objectsPerFrame": 1,
+    "warmupRuns": 2,
+    "measuredRuns": 8
+  },
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "architecture": "x64",
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz"
+  },
+  "results": {
+    "medianMsPerMetadataFrame": 0.033155725000000004,
+    "slowestRepetitionMsPerMetadataFrame": 0.03823415000000003,
+    "runs": [
+      {
+        "elapsedMs": 63.744399999999985,
+        "frames": 2000,
+        "incidentCount": 10
+      },
+      {
+        "elapsedMs": 64.73599999999999,
+        "frames": 2000,
+        "incidentCount": 10
+      },
+      {
+        "elapsedMs": 66.0951,
+        "frames": 2000,
+        "incidentCount": 10
+      },
+      {
+        "elapsedMs": 66.52780000000001,
+        "frames": 2000,
+        "incidentCount": 10
+      },
+      {
+        "elapsedMs": 68.02879999999999,
+        "frames": 2000,
+        "incidentCount": 10
+      },
+      {
+        "elapsedMs": 76.46830000000006,
+        "frames": 2000,
+        "incidentCount": 10
+      },
+      {
+        "elapsedMs": 67.24559999999997,
+        "frames": 2000,
+        "incidentCount": 10
+      },
+      {
+        "elapsedMs": 63.5077,
+        "frames": 2000,
+        "incidentCount": 10
+      }
+    ]
+  },
+  "scope": "Normalization, polygon, dwell, cooldown and snapshot processing only. This is not model inference or end-to-end camera performance.",
+  "gpuInferenceExecuted": false,
+  "tensorRTEngineCompiled": false,
+  "pipegenSpeedReport": false
+}

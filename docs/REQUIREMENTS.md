@@ -44,3 +44,9 @@ Dependencies: UI and server use `SafetyEngine`, `normalizeFrame` and `DEFAULT_CO
 
 The build began about 20:26 IST, with delivery targeted by 20:56 IST. Complete implementation in the first 18 minutes, integration/browser QA in the next 7, packaging/audit in the final 5. Missing external GPU/account evidence remains a visible qualification blocker regardless of code completeness.
 
+
+## Additional completed features
+P4: Rule comparison lab implemented; four tests and browser analyze/export/apply passed.
+P5: SHA-256 content receipts implemented; five tests and browser original/altered verification passed. No issuer or hardware attestation.
+P6: Actual local CPU rule-engine measurements recorded in LOCAL-BENCHMARK.md and raw JSON. Not a TensorRT or PipeGen report.
+

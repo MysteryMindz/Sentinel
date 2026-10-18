@@ -2,6 +2,8 @@
 
 Workplace hazard-zone incident monitoring for the CraftifAI PipeGen track. Sentinel turns tracked person metadata into time-qualified, reviewable incidents with a configurable polygon zone, confidence filtering, dwell thresholds, cooldown, operator acknowledgment and evidence export.
 
+The rule-comparison lab evaluates Quick, Balanced and Conservative presets on the same frame sequence before applying a change. Incident integrity receipts use canonical SHA-256 hashing with an in-app verifier. A reproducible CPU rule-engine benchmark reports actual local measurements separately from unmeasured detector/GPU performance. See `docs/DIFFERENTIATORS.md` for demonstration steps and limits.
+
 **Current qualification status: incomplete.** The application, metadata bridge and integration instructions are authored here. A genuine PipeGen five-stage session, exported DeepStream application, compiled TensorRT engine, speed report, Pipeline IR screenshot and GPU live-run evidence still have to be produced with CraftifAI. Synthetic replay proves downstream application behavior only. No accuracy, real-world safety or GPU performance claims are made.
 
 ## Run locally

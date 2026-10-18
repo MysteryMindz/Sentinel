@@ -8,7 +8,7 @@ await rm(target,{recursive:true,force:true});
 await mkdir(target, {recursive: true});
 await cp(path.join(root, 'public'), target, {recursive: true});
 await mkdir(path.join(target, 'src'), {recursive: true});
-await cp(path.join(root, 'src/engine.mjs'), path.join(target, 'src/engine.mjs'));
+await cp(path.join(root, 'src'), path.join(target, 'src'),{recursive:true});
 for (const folder of ['docs','pipeline']) {
   await cp(path.join(root,folder),path.join(target,folder),{recursive:true,filter:source=>{
     const relative=path.relative(path.join(root,folder),source);
