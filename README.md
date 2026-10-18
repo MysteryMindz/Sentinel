@@ -48,7 +48,7 @@ Normalized frames contain `sourceId`, millisecond `timestamp` and `objects` with
 node scripts/build.mjs
 ```
 
-The `dist/` output is a static browser application. `.openai/hosting.json` records a Sites registration; no deployment succeeded because the connected account changed. `vercel.json` prepares the alternative static deployment. Public publication still requires explicit authorization after the approval-review rejection recorded in `docs/VALIDATION.md`. For a full local/edge service use `node server.mjs` on the same trusted machine as the bridge. The default bind address is loopback. Do not expose the operator API directly to the internet: authentication, TLS and deployment-specific access controls are required first. `INGEST_TOKEN` protects ingestion when configured; it is not a general operator login.
+The `dist/` output is a static browser application. `.openai/hosting.json` records a Sites registration; no deployment succeeded because the connected account changed. `vercel.json` prepares the alternative static deployment. The browser demo is now public at https://sentinel-edge-safety.vercel.app after explicit authorization. Live production browser checks are recorded in `docs/PUBLIC-VALIDATION.json`. For a full local/edge service use `node server.mjs` on the same trusted machine as the bridge. The default bind address is loopback. Do not expose the operator API directly to the internet: authentication, TLS and deployment-specific access controls are required first. `INGEST_TOKEN` protects ingestion when configured; it is not a general operator login.
 
 Rollback for static hosting: redeploy the prior saved version. For the local service: stop the process, retain `data/`, restore the prior source revision, then restart. Never roll back or replace an actual GPU engine across different GPU/driver environments without recompilation and validation.
 
@@ -67,3 +67,4 @@ This is authored example metadata, not a PipeGen or camera output. Keep replay p
 ## License
 
 Project source authored for this submission is available under the MIT license in `LICENSE`. Third-party models, exports, datasets and videos retain their own licenses; none are bundled as if owned by this project.
+

@@ -44,3 +44,7 @@ The supplied official DOCX lists a 4:00 pm deadline; the user's later announceme
 - Run app and Python tests; review `docs/VALIDATION.md` when available and state any remaining gaps.
 - Supply a working repository link and accessible evidence; optional pitch/video only if useful.
 - Submit only claims supported by those artifacts. Current application replay alone does not meet mandatory Track A qualification.
+
+## Public application demo
+https://sentinel-edge-safety.vercel.app is publicly accessible. Its incident workflow, comparison lab and exports passed production-browser checks. It is a static browser application with local browser storage; it does not host actual PipeGen/GPU inference. A public app URL does not replace the required repository URL or original tool evidence under the supplied brief.
+

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "url": "https://sentinel-edge-safety.vercel.app",
+  "checks": [
+    "Public HTTP200 without authentication",
+    "Published app SHA256 matches local source",
+    "Rule comparison3/2/1",
+    "Intrusion incident",
+    "Acknowledge and resolve",
+    "JSON download",
+    "Persistence after reload",
+    "390px mobile without overflow",
+    "No uncaught browser errors"
+  ],
+  "environment": "isolated headless Chrome against production HTTPS",
+  "gpuInferenceExecuted": false,
+  "checkedAt": "2026-10-18T15:36:32.407Z"
+}
