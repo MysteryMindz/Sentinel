@@ -32,13 +32,18 @@ Local application and static package are verified within the scope above. A priv
 
 Highest-priority action: obtain a prepared supported GPU host or sufficient local disk, complete the actual five-stage PipeGen flow, attach genuine IR/TensorRT/runtime artifacts, then connect its output and repeat the real-source incident journey. Confirm the current submission form and deadline with organizers. Publication and final submission remain separate from application validation.
 
-Static deployment artifact also passed an independent isolated-Chrome test: browser-only fallback, synthetic JSON file import, acknowledge/resolve, persisted state after reload, and CSV download. This test served dist/ without any API server. No public site was published.
+Static deployment artifact also passed an independent isolated-Chrome test: browser-only fallback, synthetic JSON file import, acknowledge/resolve, persisted state after reload, and CSV download. This test served dist/ without any API server before the subsequent public release.
 
 
-Additional checks: four rule-comparison and five SHA-256 receipt tests pass. Isolated Chrome verified comparison JSON, preset application, receipt export/verification and deliberate tamper detection, plus mobile overflow. Actual CPU rule measurements are retained in LOCAL-BENCHMARK.md/json; no GPU measurements exist. Publication was retried after the user replied ok: team-scoped Vercel access returned403, no CLI credentials were present, and the personal-scope attempt was rejected by automatic approval review for insufficient explicit payload/audience authorization. No site was published.
+Additional checks: four rule-comparison and five SHA-256 receipt tests pass. Isolated Chrome verified comparison JSON, preset application, receipt export/verification and deliberate tamper detection, plus mobile overflow. Actual CPU rule measurements are retained in LOCAL-BENCHMARK.md/json; no GPU measurements exist. Publication was retried after the user replied ok: team-scoped Vercel access returned403, no CLI credentials were present, and the personal-scope attempt was rejected by automatic approval review for insufficient explicit payload/audience authorization. Those earlier attempts did not publish; the later explicitly authorized production release succeeded.
 
 
 
 
 UI copy refinement: repeated synthetic terminology was shortened to Demo data / Generated example. The evidence view still states that GPU inference was not executed, and exported records retain accurate provenance. Syntax checks, static build and25 Node tests passed for this copy-only update. The UI detector also reported pre-existing typography/contrast warnings outside this copy change; no accessibility certification is claimed.
 
+
+
+## Approved UI refinement — live verification
+
+The refinement adds readable hierarchy, direct overview acknowledge/resolve actions, labeled phone navigation, and incident cards on phones. Current verification: 25 Node tests, syntax checks and static build passed. Local Chrome exercised 390px, 1024px and 1440px views, real API-backed incident actions, reload persistence, filtered JSON download, rule comparison, and zone drawing/saving. Production Chrome passed HTTP 200, published source hash parity, comparison presets, intrusion incidents, direct overview actions, exported resolved state, reload persistence, visible mobile labels, no overflow and no uncaught browser exceptions on 2026-10-18. See UI-REFINEMENT.md and PUBLIC-VALIDATION.json. Hardware boundaries remain unchanged.
