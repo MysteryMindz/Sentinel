@@ -1,5 +1,15 @@
 # Sentinel
 
+**A configurable workplace hazard-zone incident-monitoring prototype that turns tracked-person metadata into time-qualified, reviewable events and evidence exports.**
+
+[**Open browser replay**](https://sentinel-edge-safety.vercel.app) · [Local demo](#run-locally) · [Evidence](docs/VALIDATION.md)
+
+> **Project status:** Downstream synthetic replay and integration bridge are present. Official PipeGen export, TensorRT and GPU qualification remain incomplete; not safety certified.
+
+![Illustrative Sentinel workflow: Ingest: Tracked metadata → Evaluate: Zone + dwell rules → Review: Incident workflow → Export: Evidence & receipts](docs/portfolio-flow.svg)
+
+<sub>Animated workflow illustration; not a recording or performance result.</sub>
+
 Workplace hazard-zone incident monitoring for the CraftifAI PipeGen track. Sentinel turns tracked person metadata into time-qualified, reviewable incidents with a configurable polygon zone, confidence filtering, dwell thresholds, cooldown, operator acknowledgment and evidence export.
 
 The rule-comparison lab evaluates Quick, Balanced and Conservative presets on the same frame sequence before applying a change. Incident integrity receipts use canonical SHA-256 hashing with an in-app verifier. A reproducible CPU rule-engine benchmark reports actual local measurements separately from unmeasured detector/GPU performance. See `docs/DIFFERENTIATORS.md` for demonstration steps and limits.
@@ -78,7 +88,7 @@ The public demo is https://sentinel-edge-safety.vercel.app.
 To push this committed project to your own empty GitHub repository, replace the URL and run from any PowerShell directory:
 
 ```powershell
-git -C "C:\Users\PRK\Documents\Codex\2026-10-18\time-is-ticking-guys-all-still-2\outputs\sentinel" push "https://github.com/YOUR_USERNAME/YOUR_REPO.git" HEAD:main
+git push "https://github.com/YOUR_USERNAME/YOUR_REPO.git" HEAD:main
 ```
 
 GitHub credentials with repository write access are required. This command preserves remote history and does not force-push. An existing repository with conflicting history will reject the push rather than overwrite it.
