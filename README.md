@@ -1,10 +1,13 @@
 # Sentinel
 
-**A configurable workplace hazard-zone incident-monitoring prototype that turns tracked-person metadata into time-qualified, reviewable events and evidence exports.**
+A person briefly crossing a marked zone and someone staying inside it should produce different alerts. Sentinel converts tracked positions and time in the zone into incidents an operator can review.
 
-[**Open browser replay**](https://sentinel-edge-safety.vercel.app) · [Local demo](#run-locally) · [Evidence](docs/VALIDATION.md)
+[**Open browser replay**](https://sentinel-edge-safety.vercel.app) · [Local demo](#run-locally) · [Evidence](docs/VALIDATION.md) · [Demonstrate the application](#demonstrate-the-application)
 
 > **Project status:** Downstream synthetic replay and integration bridge are present. Official PipeGen export, TensorRT and GPU qualification remain incomplete; not safety certified.
+
+**Replay the same crossing**  
+Compare Quick, Balanced and Conservative on the same frames. Find the first frame that triggers an incident in each preset, then inspect the exported evidence for that event.
 
 ![Illustrative Sentinel workflow: Ingest: Tracked metadata → Evaluate: Zone + dwell rules → Review: Incident workflow → Export: Evidence & receipts](docs/portfolio-flow.svg)
 
